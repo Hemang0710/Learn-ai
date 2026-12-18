@@ -9,6 +9,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
 
     services:
       postgres:
@@ -41,18 +44,12 @@ jobs:
 
       - name: Generate Prisma Client
         run: npx prisma generate
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
 
       - name: Run migrations
         run: npx prisma migrate deploy
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
 
       - name: Run tests
         run: npm test -- --coverage --passWithNoTests
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
 
       - name: Build application
         run: npm run build
