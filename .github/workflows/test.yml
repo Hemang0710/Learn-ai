@@ -55,6 +55,9 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_APP_URL: http://localhost:3000
+          # placeholders: SDK clients are constructed at import time; build makes no API calls
+          STRIPE_SECRET_KEY: sk_test_placeholder
+          ANTHROPIC_API_KEY: placeholder
 
       - name: Upload coverage reports
         uses: codecov/codecov-action@v4
