@@ -33,11 +33,13 @@ export default async function LearningPathPage({ params }) {
 
   // Drip: compute which videos are unlocked
   const dripSchedule = JSON.parse(path.dripSchedule || "[]")
+  // eslint-disable-next-line react-hooks/purity -- server component, rendered once per request
+  const now = Date.now()
   function isUnlocked(contentId) {
     if (!path.dripEnabled || !enrollment) return true
     const rule = dripSchedule.find(s => s.contentId === contentId)
     if (!rule) return true
-    const daysSinceEnroll = (Date.now() - new Date(enrollment.enrolledAt).getTime()) / 86400000
+    const daysSinceEnroll = (now - new Date(enrollment.enrolledAt).getTime()) / 86400000
     return daysSinceEnroll >= rule.unlockAfterDays
   }
 

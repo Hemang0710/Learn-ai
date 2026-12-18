@@ -19,7 +19,7 @@ export default function RootError({ error, reset }) {
               We encountered an unexpected error. Our team has been notified.
             </p>
             <p className="text-slate-500 text-sm mb-8">
-              Error ID: {Date.now().toString(36).toUpperCase()}
+              Error ID: {error?.digest || 'unknown'}
             </p>
             <div className="flex gap-3 justify-center flex-col sm:flex-row">
               <button

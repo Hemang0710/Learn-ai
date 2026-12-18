@@ -19,6 +19,7 @@ export default function CreatorDashboard({ contentId }) {
   useEffect(() => {
     const hash = window.location.hash.slice(1);
     if (hash === 'analytics' || hash === 'ai_tools') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only value, must run post-hydration
       setActiveSection(hash);
     }
   }, []);
