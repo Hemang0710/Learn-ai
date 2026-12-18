@@ -22,7 +22,7 @@ export async function GET(request) {
             body: new URLSearchParams({
                 client_id: process.env.GOOGLE_CLIENT_ID,
                 client_secret: process.env.GOOGLE_CLIENT_SECRET,
-                redirect_uri: `${process.env.NEXT_PUBLIC_SITE_URL}/api/auth/google/callback`,
+                redirect_uri: `${new URL(request.url).origin}/api/auth/google/callback`,
                 grant_type: "authorization_code",
                 code,
             }),
@@ -110,4 +110,4 @@ export async function GET(request) {
         )
     }
     
-}
+}

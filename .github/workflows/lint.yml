@@ -23,7 +23,6 @@ jobs:
 
       - name: Run ESLint
         run: npm run lint --if-present
-        continue-on-error: true
 
       - name: Check for console.log (non-dev)
         run: |
