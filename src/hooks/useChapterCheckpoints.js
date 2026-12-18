@@ -98,6 +98,14 @@ export function useChapterCheckpoints(contentId, chapters, videoRef, userId) {
     return () => video.removeEventListener('timeupdate', handleTimeUpdate)
   }, [handleTimeUpdate])
 
+  // Clear checkpoint and resume video
+  const clearCheckpoint = useCallback(() => {
+    setCheckpointTrigger(null)
+    if (videoRef?.current) {
+      videoRef.current.play()
+    }
+  }, [videoRef])
+
   // Mark checkpoint as passed and resume video
   const markPassed = useCallback(
     async (chapterIndex, score) => {
@@ -126,16 +134,8 @@ export function useChapterCheckpoints(contentId, chapters, videoRef, userId) {
 
       clearCheckpoint()
     },
-    [contentId, chapters]
+    [contentId, chapters, clearCheckpoint]
   )
-
-  // Clear checkpoint and resume video
-  const clearCheckpoint = useCallback(() => {
-    setCheckpointTrigger(null)
-    if (videoRef?.current) {
-      videoRef.current.play()
-    }
-  }, [videoRef])
 
   return {
     checkpointTrigger,

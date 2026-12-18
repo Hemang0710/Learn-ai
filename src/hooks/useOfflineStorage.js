@@ -7,9 +7,6 @@ export function useOfflineStorage(key, initialValue) {
 
   // Check online status
   useEffect(() => {
-    setIsOnline(navigator.onLine);
-    setIsLoading(false);
-
     const handleOnline = () => {
       console.log("[OfflineStorage] Online");
       setIsOnline(true);

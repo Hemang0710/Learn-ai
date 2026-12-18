@@ -9,6 +9,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
 
     services:
       postgres:
@@ -41,23 +44,20 @@ jobs:
 
       - name: Generate Prisma Client
         run: npx prisma generate
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
 
       - name: Run migrations
-        run: npx prisma migrate deploy --skip-generate
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
+        run: npx prisma migrate deploy
 
       - name: Run tests
         run: npm test -- --coverage --passWithNoTests
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stream_ai_test
 
       - name: Build application
         run: npm run build
         env:
           NEXT_PUBLIC_APP_URL: http://localhost:3000
+          # placeholders: SDK clients are constructed at import time; build makes no API calls
+          STRIPE_SECRET_KEY: sk_test_placeholder
+          ANTHROPIC_API_KEY: placeholder
 
       - name: Upload coverage reports
         uses: codecov/codecov-action@v4
